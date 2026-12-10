@@ -11,20 +11,68 @@
 // re-fits instead of cropping), and the depths are physically consistent, so
 // pointer parallax and the camera dolly come out right for free.
 
-// name, centre x/y (fraction of the reference frame), apparent width, aspect
+// name, centre x/y (fraction of the reference frame), apparent width, aspect, domain metadata
 const REF = [
-  ['photoshop', 0.320, 0.107, 0.180, 1.37],
-  ['figma', 0.170, 0.377, 0.142, 0.89],
-  ['aftereffects', 0.352, 0.397, 0.081, 1.14],
-  ['premiere', 0.305, 0.513, 0.069, 0.99],
-  ['notion', 0.251, 0.641, 0.091, 0.98],
-  ['lightroom', 0.395, 0.644, 0.070, 1.02],
-  ['claude', 0.666, 0.169, 0.140, 0.82],
-  ['chatgpt', 0.686, 0.469, 0.097, 1.25],
-  ['midjourney', 0.832, 0.386, 0.097, 1.04],
-  ['spline', 0.781, 0.575, 0.105, 1.81],
-  ['framer', 0.604, 0.609, 0.079, 1.02],
-  ['webflow', 0.685, 0.709, 0.085, 1.05],
+  ['llamaindex', 0.320, 0.140, 0.165, 1.15, {
+    domain: 'AI & LLM Engineering',
+    title: 'LlamaIndex · RAG Pipelines',
+    desc: 'End-to-end RAG with chunking, metadata filtering, and grounding (~40% hallucination reduction).',
+  }],
+  ['langgraph', 0.170, 0.377, 0.145, 1.15, {
+    domain: 'Agentic Workflows',
+    title: 'LangGraph · Multi-Agent Systems',
+    desc: 'Planner, retriever, critic, and formatter agents with human-in-the-loop checkpoints.',
+  }],
+  ['fastapi', 0.352, 0.397, 0.092, 1.15, {
+    domain: 'Languages & Backend',
+    title: 'Python · FastAPI · Java · NestJS',
+    desc: 'Production REST, GraphQL, gRPC, and WebSocket APIs powering SaaS & AI workloads.',
+  }],
+  ['postgres', 0.305, 0.513, 0.082, 1.15, {
+    domain: 'Data & Architecture',
+    title: 'PostgreSQL · pgvector · Kafka',
+    desc: 'Connection pooling, read-replica scaling, CQRS, and event-driven microservices.',
+  }],
+  ['redis', 0.245, 0.655, 0.096, 1.15, {
+    domain: 'Queues & Real-Time',
+    title: 'Redis · BullMQ · Pub/Sub',
+    desc: 'Async queues for 1,000+ managed accounts and sub-100ms real-time bidding & ticketing.',
+  }],
+  ['nextjs', 0.395, 0.655, 0.086, 1.15, {
+    domain: 'Frontend & Product',
+    title: 'Next.js · React · TypeScript · Vue.js',
+    desc: 'Responsive SaaS platforms, real-time collaboration, forums, and AI workspaces.',
+  }],
+  ['claude', 0.666, 0.169, 0.155, 1.15, {
+    domain: 'AI & LLM Engineering',
+    title: 'Anthropic Claude 3.5 · MCP',
+    desc: 'Model Context Protocol integrations and verification-first legal & IP reasoning.',
+  }],
+  ['openai', 0.686, 0.469, 0.108, 1.15, {
+    domain: 'Model Routing',
+    title: 'OpenAI GPT-4o · Multi-Model Router',
+    desc: 'Dynamic routing across GPT-4o, Claude 3.5, and Llama 3 (-35% inference spend).',
+  }],
+  ['vllm', 0.832, 0.386, 0.112, 1.15, {
+    domain: 'Model Engineering',
+    title: 'QLoRA · PEFT · vLLM · Llama 3 8B',
+    desc: '4-bit QLoRA domain fine-tuning and high-throughput vLLM serving on AWS.',
+  }],
+  ['pinecone', 0.781, 0.585, 0.114, 1.15, {
+    domain: 'Search & Retrieval',
+    title: 'Pinecone · Hybrid BM25 · Weaviate · FAISS',
+    desc: 'Dense + BM25 hybrid retrieval, cross-encoder re-ranking, Milvus, and Elasticsearch.',
+  }],
+  ['aws', 0.604, 0.609, 0.092, 1.15, {
+    domain: 'Cloud & DevOps',
+    title: 'AWS (ECS, Lambda, S3, RDS) · Docker · K8s',
+    desc: 'Containerized deployments, Cloudflare edge workflows, Nginx, and GitHub Actions CI/CD.',
+  }],
+  ['langsmith', 0.695, 0.720, 0.098, 1.15, {
+    domain: 'Observability & Quality',
+    title: 'LangSmith · Arize Phoenix · OpenTelemetry',
+    desc: 'Faithfulness, context recall, and groundedness evals with Prometheus, Grafana & Sentry.',
+  }],
 ];
 
 // the largest card in the poster is taken as the near plane
@@ -38,8 +86,9 @@ function rnd() {
 
 export function buildCards() {
   seedState = 7;
-  return REF.map(([name, rx, ry, rw, aspect], i) => ({
+  return REF.map(([name, rx, ry, rw, aspect, meta], i) => ({
     name,
+    meta,
     i,
     ref: { rx, ry, rw, aspect },
     // filled in by layoutCards() once the viewport is known

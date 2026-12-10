@@ -12,33 +12,69 @@
 export const YEARS = [
   {
     year: 2021,
-    key: 'Beginning',
-    lines: ['New city', 'New chapter', 'Bigger dreams'],
+    key: 'Full-Stack Core',
+    lines: ['B.Tech CSE · Client Dev', '15+ Prod Web Apps', 'Docker · Nginx'],
+    subtitle: 'Full-Stack Engineer | Client Product Development (2021 – 2023) · B.Tech CSE (2020 – 2024)',
+    bullets: [
+      'Started shipping production client applications across e-commerce, healthcare, real estate, and entertainment.',
+      'Built deployment foundations with Docker, Nginx reverse proxies, and automated blue-green release workflows.',
+      'Pursued B.Tech in Computer Science & Engineering (2020 – 2024).',
+    ],
   },
   {
     year: 2022,
-    key: 'Exploration',
-    lines: ['Learned design', 'Found direction'],
+    key: 'Real-Time & Search',
+    lines: ['WebSockets · Redis', 'Sub-100ms Latency', 'Semantic Search'],
+    subtitle: 'Real-Time Systems & Early AI Features | Client Product Development',
+    bullets: [
+      'Developed real-time bidding and ticketing workflows using WebSockets and Redis Pub/Sub with sub-100ms latency.',
+      'Built AI-assisted product features including semantic property search via vector embeddings and LLM customer assistants.',
+      'Delivered 15+ production web applications end-to-end.',
+    ],
   },
   {
     year: 2023,
-    key: 'Practice',
-    lines: ['Built skills', 'Made projects', 'Kept going'],
+    key: 'AI & Cloud Scale',
+    lines: ['Independent Architect', 'AWS Certified', 'RAG & Routing'],
+    subtitle: 'AI Engineer & Full-Stack Architect (2023 – Present) · AWS & ChatGPT API Certs',
+    bullets: [
+      'Transitioned to full product lifecycle ownership for AI and SaaS systems: architecture, APIs, frontend, and AWS deployment.',
+      'Earned AWS Certified Cloud Practitioner & DeepLearning.AI ChatGPT API Systems certifications.',
+      'Built multi-model routing across GPT-4o, Claude 3.5, and Llama 3, cutting inference spend by 35%.',
+    ],
   },
   {
     year: 2024,
-    key: 'Growth',
-    lines: ['Real projects', 'Real people', 'Real learning'],
+    key: 'Fine-Tuning & RAG',
+    lines: ['B.Tech Graduated', 'QLoRA Llama 3 8B', 'vLLM · LangSmith'],
+    subtitle: 'Model Engineering & Evaluation | B.Tech CSE Graduate (2024)',
+    bullets: [
+      'Graduated B.Tech CSE; completed Hugging Face PEFT/LoRA & DeepLearning.AI LangChain certifications.',
+      'Fine-tuned Llama 3 8B with 4-bit QLoRA on domain-specific data and served via vLLM on AWS.',
+      'Architected LlamaIndex + Pinecone RAG reducing hallucinations by ~40% with faithfulness & groundedness evals.',
+    ],
   },
   {
     year: 2025,
-    key: 'Opportunities',
-    lines: ['Collaborated', 'Solved problems', 'Stepped up'],
+    key: 'IP & Legal-Tech AI',
+    lines: ['WIPA · SallyIP', 'PatentMind 820M+', 'LangGraph Agents'],
+    subtitle: 'International Legal-Tech Platforms & Multi-Agent Retrieval',
+    bullets: [
+      'Independently architected Women’s IP Alliance (womensipalliance.com) — global community, forums, real-time DM, mentorship & job board.',
+      'Built SallyIP (sallyip.com), a verification-first AI workspace for intellectual property professionals.',
+      'Engineered PatentMind covering 820M+ patent, trademark & copyright records across 82+ countries.',
+    ],
   },
   {
     year: 2026,
-    key: 'Next chapter',
-    lines: ['Bigger goals', 'More impact', 'Still designing'],
+    key: 'AI Systems Architect',
+    lines: ['1,000+ Accounts SaaS', 'OTel · Phoenix', 'Open to Roles'],
+    subtitle: 'Senior AI Engineer · Founding Engineer · AI Systems Architect (Available Immediately)',
+    bullets: [
+      'Scaled Social Daddy AI SaaS (Redis + BullMQ) for 1,000+ managed accounts and burst workloads, plus Nexus high-concurrency PostgreSQL ticketing.',
+      'Operating production AWS ECS/Lambda pipelines with OpenTelemetry, Arize Phoenix, LangSmith, Prometheus & Grafana.',
+      'Based in Ahmedabad, India · Open to relocation · Available immediately for Senior AI / Founding Engineer roles.',
+    ],
   },
 ];
 

@@ -8,6 +8,7 @@ no-store here, and the few types that matter get explicit content types.
 import base64
 import http.server
 import os
+import socket
 import socketserver
 import sys
 
@@ -74,7 +75,19 @@ class Server(socketserver.ThreadingTCPServer):
     daemon_threads = True
 
 
+class DualStackServer(Server):
+    address_family = socket.AF_INET6
+
+    def server_bind(self):
+        self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+        return super().server_bind()
+
+
 if __name__ == "__main__":
-    with Server(("127.0.0.1", PORT), Handler) as httpd:
-        print("serving on http://127.0.0.1:%d" % PORT, flush=True)
+    try:
+        httpd = DualStackServer(("::", PORT), Handler)
+    except OSError:
+        httpd = Server(("127.0.0.1", PORT), Handler)
+    with httpd:
+        print("serving on http://localhost:%d" % PORT, flush=True)
         httpd.serve_forever()

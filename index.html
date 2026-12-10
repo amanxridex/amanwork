@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GIREESH — Artist · Creative · Storyteller</title>
-<meta name="description" content="Welcome to my world. Portfolio of Gireesh — artist, creative, storyteller.">
+<title>AMAN MISHRA — Senior AI Engineer · Founding Engineer · AI Systems Architect</title>
+<meta name="description" content="Portfolio of Aman Mishra — Senior AI Engineer, Founding Engineer, and AI Systems Architect building production RAG, multi-agent systems, legal-tech AI, and full-stack cloud platforms.">
 <meta name="theme-color" content="#000000">
 
 <link rel="preload" href="public/fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="public/fonts/oswald-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="public/fonts/oswald-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public/fonts/bodonimoda-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="src/styles/app.css">
 <link rel="stylesheet" href="src/styles/universe.css">
 <link rel="stylesheet" href="src/styles/chrono.css">
@@ -18,11 +19,9 @@
 </head>
 <body>
 
-<!-- the real heading, for search engines and screen readers; the visible
-     wordmark is drawn on the canvas so video can be clipped inside its letters -->
-<h1 class="sr-only">GIREESH — Artist, Creative, Storyteller. Welcome to my world.</h1>
+<h1 class="sr-only">AMAN MISHRA — Senior AI Engineer, Founding Engineer, AI Systems Architect.</h1>
 
-<div class="stage-wrap">
+<div class="stage-wrap" id="top">
   <canvas id="stage" aria-hidden="true"></canvas>
 
   <!-- ------------------------------------------------------------------ -->
@@ -32,23 +31,23 @@
                 vector-effect="non-scaling-stroke"/>
     </svg>
 
-    <a class="hdr__mark" href="#" aria-label="Gireesh, home">
-      <span class="mark-word">GIREESH</span>
+    <a class="hdr__mark" href="#top" data-nav aria-label="Aman Mishra, home">
+      <span class="mark-word">AMAN MISHRA</span>
     </a>
 
     <span class="hdr__div" aria-hidden="true"></span>
 
     <p class="hdr__roles">
-      <span>Artist</span><span>Creative</span><span>Storyteller</span>
+      <span>Senior AI Engineer</span><span>Founding Engineer</span><span>AI Systems Architect</span>
     </p>
 
     <nav class="hdr__nav" aria-label="Primary">
       <ul>
-        <li><a href="#" class="is-active" data-nav>Home</a></li>
-        <li><a href="#" data-nav>Work</a></li>
-        <li><a href="#" data-nav>About</a></li>
-        <li><a href="#" data-nav>Journal</a></li>
-        <li><a href="#" data-nav>Contact</a></li>
+        <li><a href="#top" class="is-active" data-nav>Home</a></li>
+        <li><a href="#universe" data-nav>Stack</a></li>
+        <li><a href="#chrono" data-nav>Journey</a></li>
+        <li><a href="#gallery" data-nav>Builds</a></li>
+        <li><a href="#fin" data-nav>Contact</a></li>
       </ul>
     </nav>
 
@@ -57,7 +56,7 @@
       <span class="hdr__pips" aria-hidden="true"><i></i><i></i><i></i></span>
     </div>
 
-    <button class="hdr__burger" id="burger" aria-expanded="false" aria-controls="hdrNavMobile">
+    <button class="hdr__burger" id="burger" aria-expanded="false" aria-controls="menu">
       <span aria-hidden="true"></span><span aria-hidden="true"></span>
       <span class="sr-only">Menu</span>
     </button>
@@ -67,30 +66,28 @@
   <div class="furniture" aria-hidden="true">
     <p class="welcome" id="welcome">
       <b class="welcome__dots">•••</b>
-      <span class="welcome__text">Welcome to my world</span>
+      <span class="welcome__text">Senior AI Engineer</span>
       <b class="welcome__dots">•••</b>
     </p>
 
-    <p class="chip chip--artist" id="chipArtist"><span>•Artist Gireesh•</span></p>
-    <p class="chip chip--legend" id="chipLegend"><span>•Legend•</span></p>
+    <p class="chip chip--artist" id="chipArtist"><span>•Aman Mishra•</span></p>
+    <p class="chip chip--legend" id="chipLegend"><span>•AI Architect•</span></p>
 
     <div class="arrows arrows--l" id="arrowsL"></div>
     <div class="arrows arrows--r" id="arrowsR"></div>
-    <!-- only the bottom-right grid remains: the top-left one sat under the
-         navigation and fought with it -->
     <div class="grid-dots grid-dots--br" id="dotsBR"></div>
   </div>
 
   <!-- ------------------------------------------------------------------ -->
   <nav class="menu" id="menu" aria-label="Primary, expanded" hidden>
     <ul>
-      <li><a href="#" class="is-active" data-nav>Home</a></li>
-      <li><a href="#" data-nav>Work</a></li>
-      <li><a href="#" data-nav>About</a></li>
-      <li><a href="#" data-nav>Journal</a></li>
-      <li><a href="#" data-nav>Contact</a></li>
+      <li><a href="#top" class="is-active" data-nav>Home</a></li>
+      <li><a href="#universe" data-nav>Stack</a></li>
+      <li><a href="#chrono" data-nav>Journey</a></li>
+      <li><a href="#gallery" data-nav>Builds</a></li>
+      <li><a href="#fin" data-nav>Contact</a></li>
     </ul>
-    <p class="menu__tag">••• Welcome to my world •••</p>
+    <p class="menu__tag">••• Senior AI Engineer · Founding Engineer •••</p>
   </nav>
 
   <!-- ------------------------------------------------------------------ -->
@@ -103,39 +100,54 @@
 
   <noscript>
     <div class="fallback">
-      <p>GIREESH</p>
-      <small>This opening is an animated experience. Please enable JavaScript.</small>
+      <p>AMAN MISHRA</p>
+      <small>Senior AI Engineer · Founding Engineer · AI Systems Architect</small>
     </div>
   </noscript>
 </div>
 
 <main class="flow">
-  <!-- the hero above is position:fixed, so this reserves its scroll height -->
   <div class="hero-spacer" aria-hidden="true"></div>
 
   <!-- ==================================================================== -->
-  <!-- The creative-universe film itself, played as supplied. All labels and
-       cards are part of the footage; the DOM adds only what a screen reader
-       needs and a veil that breathes over the loop seam. -->
+  <!-- Scene 02: Procedural 3D WebGL Engineering & AI Stack Universe        -->
   <section class="universe" id="universe" aria-labelledby="uniTitle">
-    <header class="universe__title" id="uniTitle">
-      <p class="universe__over">Scene 02</p>
-      <h2 class="universe__name">The Creative<br>Universe</h2>
-      <p class="universe__sub">Tools · Ideas · People · Impact</p>
-    </header>
+    <div class="universe__pin">
+      <canvas id="universeStage" aria-hidden="true"></canvas>
+
+      <header class="universe__title" id="uniTitle">
+        <p class="universe__over">Scene 02</p>
+        <h2 class="universe__name">The Engineering<br>Universe</h2>
+        <p class="universe__sub">AI Systems · Retrieval · Agents · Cloud</p>
+      </header>
+
+      <p class="universe__hint" aria-hidden="true">Hover or click any module</p>
+
+      <aside class="universe__hud" id="uniHud" aria-live="polite">
+        <span class="universe__hudDomain" id="uniHudDomain">Core AI &amp; Systems</span>
+        <strong class="universe__hudTitle" id="uniHudTitle">Production Architecture</strong>
+        <p class="universe__hudDesc" id="uniHudDesc">
+          End-to-end ownership across LLM applications, hybrid retrieval, multi-agent workflows, fine-tuning, and AWS cloud infrastructure.
+        </p>
+      </aside>
+
+      <div class="universe__veil" id="uniVeil" aria-hidden="true"></div>
+    </div>
+
     <ul class="sr-only">
-      <li>Figma</li><li>Photoshop</li><li>After Effects</li><li>Premiere Pro</li>
-      <li>Lightroom</li><li>Notion</li><li>Framer</li><li>Webflow</li>
-      <li>Spline</li><li>Claude</li><li>ChatGPT</li><li>Midjourney</li>
+      <li>AI &amp; LLM Engineering: RAG, LlamaIndex, LangChain, LangGraph, MCP, OpenAI, Anthropic, Llama 3</li>
+      <li>Model Engineering: QLoRA, LoRA, PEFT, Hugging Face Transformers, 4-bit quantization, vLLM, Model routing</li>
+      <li>Search &amp; Retrieval: Pinecone, Weaviate, Milvus, pgvector, FAISS, Hybrid search, BM25, Re-ranking, Elasticsearch</li>
+      <li>Languages &amp; Backend: Python, Java, JavaScript, TypeScript, Node.js, FastAPI, NestJS, GraphQL, gRPC, WebSockets</li>
+      <li>Frontend &amp; Product: React, Next.js, Tailwind CSS, Vue.js, SaaS platforms, Real-time collaboration</li>
+      <li>Data &amp; Architecture: PostgreSQL, MySQL, MongoDB, DynamoDB, Redis, BullMQ, Kafka, Microservices, CQRS</li>
+      <li>Cloud &amp; DevOps: AWS (Lambda, ECS, EC2, S3, RDS), Cloudflare, Docker, Kubernetes, Nginx, GitHub Actions</li>
+      <li>Observability &amp; Quality: LangSmith, Arize Phoenix, OpenTelemetry, Prometheus, Grafana, ELK, Sentry</li>
     </ul>
-    <video id="uniFilm" muted playsinline loop preload="metadata"
-           poster="public/media/universe.jpg" aria-hidden="true">
-      <source src="public/media/universe.mp4" type="video/mp4">
-    </video>
-    <div class="universe__veil" id="uniVeil" aria-hidden="true"></div>
   </section>
 
   <!-- ==================================================================== -->
+  <!-- Scene 03: Interactive Career & Education Timeline (2021 - 2026)      -->
   <section class="chrono" id="chrono" aria-labelledby="chronoTitle">
     <div class="chrono__pin">
       <canvas id="chronoStage" aria-hidden="true"></canvas>
@@ -145,30 +157,37 @@
       </h2>
       <p class="chrono__rail" aria-hidden="true">
         <i></i>
-        <span>Ideas</span><span>Experiences</span><span>People</span>
-        <span>Projects</span><span>Me</span>
+        <span>Models</span><span>Retrieval</span><span>Agents</span>
+        <span>Systems</span><span>Scale</span>
         <i></i>
       </p>
 
       <p class="chrono__hint" aria-hidden="true">
-        Move<br>to travel<br>through time<i></i>
+        Move or click<br>to inspect<br>each year<i></i>
       </p>
       <p class="chrono__note chrono__note--bl" aria-hidden="true">
-        Same<br>curiosity<br>a brighter<br>tomorrow
+        From architecture<br>to production<br>AI systems
       </p>
       <p class="chrono__note chrono__note--br" aria-hidden="true">
-        Still<br>designing<br>what's<br>next<i></i>
+        Still shipping<br>what scales<br>next<i></i>
       </p>
 
       <div class="chrono__deck" id="chronoDeck"></div>
 
-      <!-- the figure's own layer, stacked over the deck: he stands in front
-           of the timeline, looking at his journey -->
       <canvas id="chronoFront" aria-hidden="true"></canvas>
+
+      <aside class="chrono__detail" id="chronoDetail" hidden aria-live="polite">
+        <button class="chrono__detailClose" id="chronoDetailClose" type="button" aria-label="Close milestone">&times;</button>
+        <p class="chrono__detailYear" id="chronoDetailYear">2025</p>
+        <h3 class="chrono__detailTitle" id="chronoDetailTitle">IP &amp; Legal-Tech AI</h3>
+        <p class="chrono__detailSub" id="chronoDetailSub"></p>
+        <ul class="chrono__detailList" id="chronoDetailList"></ul>
+      </aside>
     </div>
   </section>
 
   <!-- ==================================================================== -->
+  <!-- Scene 04: Selected Product Builds & Architecture Systems             -->
   <section class="gallery" id="gallery" aria-labelledby="galleryTitle">
     <div class="gallery__pin">
       <canvas id="galleryStage" aria-hidden="true"></canvas>
@@ -179,18 +198,18 @@
              src="public/projects/person.png" alt="" draggable="false">
       </div>
 
-      <h2 class="g-label g-label--projects" id="galleryTitle">Projects</h2>
+      <h2 class="g-label g-label--projects" id="galleryTitle">Builds</h2>
       <p class="g-label g-label--ideas" aria-hidden="true">
-        Ideas<br>Interfaces<br>Experiences<br><b>Real Impact</b>
+        RAG Systems<br>Multi-Agent<br>Cloud Infra<br><b>Real Impact</b>
       </p>
       <p class="g-label g-label--scroll" aria-hidden="true">
-        Scroll<br>Explore<br>Interact
+        Click Card<br>Explore<br>Inspect
       </p>
       <p class="g-label g-label--real" aria-hidden="true">
-        Real<br>Projects<br>Real<br>Stories
+        820M+<br>IP Records<br>1,000+<br>Accounts
       </p>
       <p class="g-label g-label--tomorrow" aria-hidden="true">
-        Designing<br>A Brighter<br>Tomorrow
+        Architecting<br>Production<br>AI Systems
       </p>
       <span class="g-label g-label--num" id="galleryNum" aria-hidden="true">01</span>
     </div>
@@ -198,44 +217,109 @@
 
 </main>
 
+<!-- Project & System Architecture Dossier Modal (Scene 4) -->
+<div class="dossier" id="projectModal" hidden role="dialog" aria-modal="true" aria-labelledby="dossierTitle">
+  <div class="dossier__backdrop" id="dossierBackdrop"></div>
+  <article class="dossier__card">
+    <header class="dossier__head">
+      <div>
+        <p class="dossier__kicker" id="dossierKicker">01 // FLAGSHIP SCALE</p>
+        <h2 class="dossier__title" id="dossierTitle">PatentMind</h2>
+      </div>
+      <button class="dossier__close" id="dossierClose" type="button" aria-label="Close project details">&times;</button>
+    </header>
+    <p class="dossier__summary" id="dossierSummary"></p>
+    <ul class="dossier__bullets" id="dossierBullets"></ul>
+    <div class="dossier__tags" id="dossierTags"></div>
+    <footer class="dossier__foot">
+      <div class="dossier__nav">
+        <button type="button" class="dossier__btn" id="dossierPrev">&larr; Prev</button>
+        <button type="button" class="dossier__btn" id="dossierNext">Next &rarr;</button>
+      </div>
+      <a class="dossier__link" id="dossierLink" href="#" target="_blank" rel="noopener" hidden>Visit Live &rarr;</a>
+    </footer>
+  </article>
+</div>
+
 <!-- ====================================================================== -->
 <footer class="fin" id="fin" aria-label="Closing">
   <div class="fin__pin">
-  <h2 class="sr-only">Gireesh</h2>
+  <h2 class="sr-only">Aman Mishra</h2>
 
   <div class="fin__stage1" id="finStage1">
     <canvas id="finBack" aria-hidden="true"></canvas>
     <canvas id="finMan" aria-hidden="true"></canvas>
 
     <p class="f-cap f-cap--tl" aria-hidden="true">
-      Ideas<br>Designs<br>Experiences<br>Real Impact
+      RAG Systems<br>Multi-Agent<br>Cloud Infra<br>Real Impact
     </p>
     <blockquote class="f-cap f-cap--quote">
-      &ldquo;Good<br>Design<br>Smokes<br>Louder.&rdquo;
+      &ldquo;Models<br>Scale.<br>Systems<br>Ship.&rdquo;
     </blockquote>
-    <p class="f-cap f-cap--blw" aria-hidden="true">A<br>Designer&rsquo;s<br>World</p>
+    <p class="f-cap f-cap--blw" aria-hidden="true">An AI<br>Architect&rsquo;s<br>Craft</p>
     <p class="f-cap f-cap--tr" aria-hidden="true">
-      Same<br>Passion<br>A Brighter<br>Tomorrow
+      End-to-End<br>Ownership<br>Production<br>First
     </p>
-    <p class="f-cap f-cap--br" aria-hidden="true">Design<br>Build<br>Explore<br>Repeat</p>
+    <p class="f-cap f-cap--br" aria-hidden="true">Architect<br>Train<br>Deploy<br>Observe</p>
   </div>
 
   <div class="fin__dim" id="finDim" aria-hidden="true"></div>
 
-  <!-- the second frame of the finale: slides in from the left on scroll.
-       Dormant until its image exists (see boot6's candidate list). -->
-  <figure class="fin__frame2" id="finFrame2" aria-hidden="true" hidden>
-    <img id="finFrame2Img" alt="" draggable="false" decoding="async">
-  </figure>
+  <!-- Frame 2: Executive Contact & Capabilities Dossier sliding in from the left -->
+  <section class="fin__frame2" id="finFrame2" aria-label="Contact and Capabilities">
+    <div class="fin2__inner">
+      <div class="fin2__top">
+        <p class="fin2__kicker">AVAILABLE IMMEDIATELY · AHMEDABAD, INDIA · OPEN TO RELOCATION</p>
+        <h3 class="fin2__name">AMAN MISHRA</h3>
+        <p class="fin2__role">Senior AI Engineer &middot; Founding Engineer &middot; AI Systems Architect</p>
+      </div>
+
+      <div class="fin2__grid">
+        <div class="fin2__panel">
+          <h4>Core Ownership</h4>
+          <p>
+            End-to-end architecture and production delivery of LLM applications, hybrid RAG pipelines,
+            LangGraph multi-agent workflows, QLoRA/vLLM model serving, real-time backends, and AWS/Cloudflare SaaS platforms.
+          </p>
+        </div>
+        <div class="fin2__panel">
+          <h4>Proven Scale &amp; Impact</h4>
+          <ul>
+            <li>820M+ patent, trademark &amp; copyright records across 82+ countries (PatentMind)</li>
+            <li>~40% hallucination reduction via LlamaIndex + Pinecone hybrid retrieval &amp; re-ranking</li>
+            <li>35% inference spend reduction via GPT-4o / Claude 3.5 / Llama 3 model routing</li>
+            <li>1,000+ managed accounts on Redis + BullMQ async SaaS &amp; sub-100ms WebSocket ticketing</li>
+          </ul>
+        </div>
+        <div class="fin2__panel">
+          <h4>Education &amp; Credentials</h4>
+          <ul>
+            <li>B.Tech, Computer Science &amp; Engineering (2020 – 2024)</li>
+            <li>Hugging Face — Fine-tuning LLMs (PEFT / LoRA) (2024)</li>
+            <li>DeepLearning.AI — LangChain &amp; ChatGPT API Systems</li>
+            <li>AWS Certified Cloud Practitioner (2023)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="fin2__cta">
+        <a class="fin2__primary" href="mailto:theamannmishraa@gmail.com">theamannmishraa@gmail.com</a>
+        <a class="fin2__ghost" href="tel:+918360915532">+91 8360915532</a>
+        <button class="fin2__copy" id="copyEmailBtn" type="button">Copy Email</button>
+        <button class="fin2__copy" id="copyPhoneBtn" type="button">Copy Phone</button>
+      </div>
+    </div>
+  </section>
 
   <div class="fin__bar">
-    <a href="#" data-nav>Contact</a>
-    <nav class="fin__soc" aria-label="Social">
-      <a href="#" rel="me">Instagram</a>
-      <a href="#" rel="me">Behance</a>
-      <a href="#" rel="me">LinkedIn</a>
+    <a href="mailto:theamannmishraa@gmail.com">theamannmishraa@gmail.com</a>
+    <nav class="fin__soc" aria-label="Links">
+      <a href="tel:+918360915532">+91 8360915532</a>
+      <a href="#universe" data-nav>Stack</a>
+      <a href="#chrono" data-nav>Journey</a>
+      <a href="#gallery" data-nav>Builds</a>
     </nav>
-    <small class="fin__c">&copy; 2026 Gireesh &mdash; All rights reserved</small>
+    <small class="fin__c">&copy; 2026 Aman Mishra &mdash; Open to Relocation</small>
   </div>
   </div>
 </footer>

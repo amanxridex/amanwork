@@ -12,10 +12,10 @@
 import { TARGET_RATIO } from './type.js';
 
 export const REF = {
-  wordWidth: 0.9344,     // fraction of viewport width
+  wordWidth: 0.86,       // fraction of viewport width
   capHeight: 0.5320,     // fraction of viewport height
   vCentre: 0.5361,       // vertical centre of the cap box
-  legend: { x: 0.8812, y: 0.2678, h: 0.0422 },
+  legend: { x: 0.8650, y: 0.2678, h: 0.0422 },
   artist: { x: 0.0150, y: 0.6878, h: 0.0367 },
   dotsBR: { x: 0.9844, y: 0.9500 },
   arrows: { left: 0.0181, right: 0.9750, top: 0.345, bottom: 0.625, count: 5 },

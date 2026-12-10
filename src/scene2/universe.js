@@ -27,8 +27,8 @@ import { sample2 } from './timeline2.js';
 import { damp, clamp } from '../lib/ease.js';
 
 const TOOLS = [
-  'photoshop', 'figma', 'aftereffects', 'premiere', 'notion', 'lightroom',
-  'claude', 'chatgpt', 'midjourney', 'spline', 'framer', 'webflow',
+  'llamaindex', 'langgraph', 'fastapi', 'postgres', 'redis', 'nextjs',
+  'claude', 'openai', 'vllm', 'pinecone', 'aws', 'langsmith',
 ];
 
 const CORNERS = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
@@ -67,6 +67,7 @@ export class Universe {
     this.tex = { grain: texture(gl, { wrap: 'repeat' }), figure: texture(gl) };
     this.logos = {};
     this.proj = new Float32Array(16);
+    this.view = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
     this.mvp = new Float32Array(16);
     this.model = new Float32Array(16);
     this.mvpTmp = new Float32Array(16);
@@ -120,6 +121,7 @@ export class Universe {
     // cards shrink, and the figure steps back to leave the centre clear.
     const narrow = w < 760;
     const tall = aspect < 1.0;
+    this.quality = narrow ? 0.58 : 1;
     layoutCards(this.cards, aspect, FOV, CAM_Z, {
       spread: tall ? 1.05 : (aspect < 1.5 ? 0.90 : 1),
       // enough vertical stretch to open the composition, not so much that the
@@ -170,10 +172,10 @@ export class Universe {
     // time-based so its choreography cannot be scrubbed out of shape
     this.dolly = damp(this.dolly, scroll * 1.5, 4.0, dt);
 
-    const view = new Float32Array([
-      1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0,
-      -ptr.x * 0.25, -ptr.y * 0.15, -(CAM_Z + this.dolly), 1,
-    ]);
+    const view = this.view;
+    view[12] = -ptr.x * 0.25;
+    view[13] = -ptr.y * 0.15;
+    view[14] = -(CAM_Z + this.dolly);
     multiply(this.proj, view, this.mvp);
 
     gl.viewport(0, 0, W, H);

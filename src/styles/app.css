@@ -135,19 +135,12 @@ html.is-booting .hdr { opacity: 0; }
   display: block;
   font-family: var(--disp);
   font-size: clamp(20px, 2.05vw, 34px);
-  letter-spacing: .012em;
-  /* the same distressed surface as the big wordmark, so the two agree.
-     NB the red must be a background-color: with background-clip:text the
-     text fill is transparent, so `color` alone paints nothing and the mark
-     comes out as bare grey texture. */
-  background-color: var(--ink);
-  background-image: url('../../public/tex/grunge.png');
-  background-size: 260px;
-  background-blend-mode: multiply;
+  letter-spacing: .02em;
+  background: linear-gradient(180deg, #ff5448 0%, #de1b1c 58%, #b81416 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: saturate(1.35) contrast(1.16) brightness(1.18);
+  text-shadow: 0 0 18px rgba(222, 27, 28, 0.25);
 }
 
 .hdr__div {

@@ -34,41 +34,46 @@ export async function initFinale() {
   caps.forEach((el, i) => el.style.setProperty('--li', String(i)));
 
   // ---- frame 2 -------------------------------------------------------------
-  // The closing scene's second still. It slides in from the left under
-  // scroll control once its image exists; until then the machinery stays
-  // dormant and the footer is exactly the single-frame finale.
+  // The closing scene's second frame: Aman Mishra's interactive contact &
+  // capabilities dossier sliding in from the left under scroll control.
   const stage1 = document.getElementById('finStage1');
   const dim = document.getElementById('finDim');
   const frame2 = document.getElementById('finFrame2');
-  const frame2Img = document.getElementById('finFrame2Img');
-  let frame2Ready = false;
-  if (frame2 && frame2Img) {
-    // canonical home first, then the naming pattern the reference images
-    // use; while the image is absent each miss logs one benign 404
-    const candidates = [
-      'footer%202nd%20image.jpg',
-      'public/fin/frame2.jpg',
-      'Footer%20image%202.jpg',
-    ];
-    (function tryNext(i) {
-      if (i >= candidates.length) return;
-      const probe = new Image();
-      probe.onload = () => {
-        frame2Img.src = candidates[i];
-        frame2.hidden = false;
-        frame2Ready = true;
-      };
-      probe.onerror = () => tryNext(i + 1);
-      probe.src = candidates[i];
-    })(0);
-  }
+  const copyBtn = document.getElementById('copyEmailBtn');
+  const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+  const frame2Ready = !!frame2;
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = 'theamannmishraa@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = 'Copied!';
+    } catch {
+      copyBtn.textContent = email;
+    }
+    setTimeout(() => { copyBtn.textContent = 'Copy Email'; }, 2200);
+  });
+
+  copyPhoneBtn?.addEventListener('click', async () => {
+    const phone = '+91 8360915532';
+    try {
+      await navigator.clipboard.writeText(phone);
+      copyPhoneBtn.textContent = 'Copied!';
+    } catch {
+      copyPhoneBtn.textContent = phone;
+    }
+    setTimeout(() => { copyPhoneBtn.textContent = 'Copy Phone'; }, 2200);
+  });
+
   const sstep = (v) => v * v * v * (v * (v * 6 - 15) + 10);   // smootherstep
   let p2 = 0;                                    // damped frame-2 progress
+  let scrollRoom = Math.max(0, section.offsetHeight - window.innerHeight);
 
   let resizeId;
   function place() {
     fin.resize(window.innerWidth, window.innerHeight,
       Math.min(window.devicePixelRatio || 1, 2));
+    scrollRoom = Math.max(0, section.offsetHeight - window.innerHeight);
     section.classList.toggle('is-portrait',
       window.innerWidth / window.innerHeight < 0.75);
   }
@@ -107,11 +112,11 @@ export async function initFinale() {
     // move; the deadzone leaves frame 1 a settled beat before the change.
     if (frame2Ready) {
       const r = section.getBoundingClientRect();
-      const room = section.offsetHeight - window.innerHeight;
-      const raw = room > 4 ? Math.min(1, Math.max(0, -r.top / room)) : 0;
+      const raw = scrollRoom > 4 ? Math.min(1, Math.max(0, -r.top / scrollRoom)) : 0;
       p2 = reduced ? raw : damp(p2, raw, 6.0, dt);
       const e = sstep(Math.min(1, Math.max(0, (p2 - 0.08) / 0.78)));
       frame2.style.transform = `translate3d(${((e - 1) * 103).toFixed(3)}%, 0, 0)`;
+      frame2.classList.toggle('is-active', e > 0.72);
       if (!reduced && e > 0.001 && e < 0.995) {
         frame2.style.filter =
           `blur(${((1 - e) * 6).toFixed(2)}px) brightness(${(0.72 + 0.28 * e).toFixed(3)})`;

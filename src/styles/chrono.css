@@ -341,3 +341,68 @@
   .chrono__title, .chrono__rail, .chrono__hint, .chrono__note,
   .yr, .yr__frame, .yr__img { transition-duration: .01ms !important; }
 }
+
+/* Interactive milestone detail drawer */
+.chrono__detail {
+  position: absolute;
+  right: clamp(16px, 3vw, 48px);
+  bottom: clamp(18px, 4.5vh, 46px);
+  z-index: 12;
+  width: min(440px, calc(100vw - 32px));
+  padding: 18px 20px 18px;
+  border-radius: 12px;
+  background: linear-gradient(155deg, rgba(32, 18, 12, 0.94), rgba(11, 8, 8, 0.97));
+  border: 1px solid rgba(255, 130, 56, 0.55);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.9), 0 0 38px rgba(255, 70, 20, 0.18);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--cream);
+}
+.chrono__detail[hidden] { display: none; }
+.chrono__detailClose {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  appearance: none;
+  border: 0;
+  background: none;
+  color: #d6baa2;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px 8px;
+}
+.chrono__detailClose:hover { color: #fff; }
+.chrono__detailYear {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.chrono__detailTitle {
+  margin: 4px 0 0;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 400;
+  font-size: 22px;
+  color: #fff3e6;
+}
+.chrono__detailSub {
+  margin: 6px 0 0;
+  font-family: var(--ui);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c29e82;
+}
+.chrono__detailList {
+  margin: 12px 0 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 7px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: rgba(238, 224, 212, 0.86);
+}

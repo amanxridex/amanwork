@@ -49,26 +49,99 @@ export async function initGallery() {
     el.type = 'button';
     el.className = 'g-card';
     el.dataset.i = String(i);
-    el.setAttribute('aria-label', `Project — ${c.title}`);
+    el.setAttribute('aria-label', `Inspect — ${c.title}`);
     el.style.setProperty('--tint',
       `rgba(${c.tint.map((v, k) => k < 3 ? Math.round(v * 255) : v)}, 0.5)`);
     el.style.zIndex = String(10 + Math.round((1 - c.depth) * 20));
     el.style.setProperty('--i', String(i));   // float dephasing
     el.innerHTML = `<span class="g-card__in">`
-      + `<img src="public/projects/${c.id}.png" alt="" `
+      + `<img src="public/projects/${c.id}.png" alt="${c.title}" `
       + `draggable="false" loading="eager" decoding="async"></span>`;
+    el.addEventListener('click', () => openDossier(i));
     deck.appendChild(el);
     return el;
   });
   person.style.zIndex = '34';
 
+  // ---- project dossier modal -----------------------------------------------
+  const modal = document.getElementById('projectModal');
+  const backdrop = document.getElementById('dossierBackdrop');
+  const closeBtn = document.getElementById('dossierClose');
+  const prevBtn = document.getElementById('dossierPrev');
+  const nextBtn = document.getElementById('dossierNext');
+  const mKicker = document.getElementById('dossierKicker');
+  const mTitle = document.getElementById('dossierTitle');
+  const mSummary = document.getElementById('dossierSummary');
+  const mBullets = document.getElementById('dossierBullets');
+  const mTags = document.getElementById('dossierTags');
+  const mLink = document.getElementById('dossierLink');
+  let activeDossier = -1;
+
+  function openDossier(idx) {
+    if (!modal) return;
+    activeDossier = (idx + CARDS.length) % CARDS.length;
+    const c = CARDS[activeDossier];
+    if (mKicker) mKicker.textContent = c.kicker || 'PROJECT BUILD';
+    if (mTitle) mTitle.textContent = c.title;
+    if (mSummary) mSummary.textContent = c.summary || '';
+    if (mBullets) {
+      mBullets.innerHTML = '';
+      for (const b of (c.bullets || [])) {
+        const li = document.createElement('li');
+        li.textContent = b;
+        mBullets.appendChild(li);
+      }
+    }
+    if (mTags) {
+      mTags.innerHTML = '';
+      for (const tag of (c.tags || [])) {
+        const s = document.createElement('span');
+        s.textContent = tag;
+        mTags.appendChild(s);
+      }
+    }
+    if (mLink) {
+      if (c.url) {
+        mLink.href = c.url;
+        mLink.hidden = false;
+      } else {
+        mLink.hidden = true;
+      }
+    }
+    if (num) num.textContent = String(activeDossier + 1).padStart(2, '0');
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeDossier() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    const cardBtn = cards[activeDossier];
+    if (cardBtn) cardBtn.focus();
+  }
+
+  backdrop?.addEventListener('click', closeDossier);
+  closeBtn?.addEventListener('click', closeDossier);
+  prevBtn?.addEventListener('click', () => openDossier(activeDossier - 1));
+  nextBtn?.addEventListener('click', () => openDossier(activeDossier + 1));
+  window.addEventListener('keydown', (e) => {
+    if (!modal || modal.hidden) return;
+    if (e.key === 'Escape') closeDossier();
+    else if (e.key === 'ArrowLeft') openDossier(activeDossier - 1);
+    else if (e.key === 'ArrowRight') openDossier(activeDossier + 1);
+  });
+
   // ---- placement -----------------------------------------------------------
   let portrait = false;
+  let scrollRoom = Math.max(0, section.offsetHeight - window.innerHeight);
   function place() {
     const w = window.innerWidth;
     const h = window.innerHeight;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const f = gallery.resize(w, h, dpr);
+    scrollRoom = Math.max(0, section.offsetHeight - h);
     portrait = w / h < 0.75;
     section.classList.toggle('is-portrait', portrait);
 
@@ -145,8 +218,7 @@ export async function initGallery() {
 
     // scroll dolly: progress of the pin through its extra scroll room
     const r = section.getBoundingClientRect();
-    const room = section.offsetHeight - window.innerHeight;
-    const sp = room > 4 ? Math.min(1, Math.max(0, -r.top / room)) : 0;
+    const sp = scrollRoom > 4 ? Math.min(1, Math.max(0, -r.top / scrollRoom)) : 0;
 
     ptr.x = damp(ptr.x, ptr.inside ? ptr.tx : 0, 2.8, dt);
     ptr.y = damp(ptr.y, ptr.inside ? ptr.ty : 0, 2.8, dt);
@@ -200,6 +272,7 @@ export async function initGallery() {
       section.classList.add('is-labels');
     }
     if (s.live) section.classList.add('is-live');
+    if (reduced) { state.running = false; return; }
 
     state.raf = requestAnimationFrame(frame);
   };

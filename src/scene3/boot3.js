@@ -140,9 +140,39 @@ export async function initChrono() {
   section.addEventListener('pointerleave', () => { chrono.pointer.inside = false; });
 
   // touch and keyboard: a card is a real button, so both come almost free
+  const detail = document.getElementById('chronoDetail');
+  const detailClose = document.getElementById('chronoDetailClose');
+  const detailYear = document.getElementById('chronoDetailYear');
+  const detailTitle = document.getElementById('chronoDetailTitle');
+  const detailSub = document.getElementById('chronoDetailSub');
+  const detailList = document.getElementById('chronoDetailList');
+
+  function openYearDetail(i) {
+    setTarget(i);
+    if (!detail) return;
+    const y = YEARS[i];
+    if (detailYear) detailYear.textContent = String(y.year);
+    if (detailTitle) detailTitle.textContent = y.key;
+    if (detailSub) detailSub.textContent = y.subtitle || '';
+    if (detailList) {
+      detailList.innerHTML = '';
+      for (const b of (y.bullets || [])) {
+        const li = document.createElement('li');
+        li.textContent = b;
+        detailList.appendChild(li);
+      }
+    }
+    detail.hidden = false;
+  }
+
+  detailClose?.addEventListener('click', () => { if (detail) detail.hidden = true; });
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && detail && !detail.hidden) detail.hidden = true;
+  });
+
   cards.forEach((el, i) => {
     el.addEventListener('pointerenter', () => { if (!coarseMQ.matches) setTarget(i); });
-    el.addEventListener('click', () => setTarget(i));
+    el.addEventListener('click', () => openYearDetail(i));
     el.addEventListener('focus', () => setTarget(i));
   });
 
@@ -170,6 +200,10 @@ export async function initChrono() {
         labels.forEach((el, i) => el.classList.toggle('is-active', i === chrono.active));
         section.dataset.year = String(YEARS[chrono.active].year);
       }
+    }
+    if (reduced && Math.abs(chrono.u - chrono.targetU) < 0.002) {
+      state.running = false;
+      return;
     }
     state.raf = requestAnimationFrame(frame);
   };

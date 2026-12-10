@@ -52,28 +52,29 @@
 }
 
 /* --------------------------------------------------------------------------
-   Frame 2 — the supplied still, full-bleed, entering from the LEFT under
-   scroll control (boot6 writes its transform). Its leading edge throws a
-   soft shadow onto frame 1, and a grain veil keeps it in the film's stock.
+   Frame 2 — Aman Mishra's executive contact & capabilities dossier, sliding in
+   from the LEFT under scroll control.
    -------------------------------------------------------------------------- */
 .fin__frame2 {
   position: absolute;
   inset: 0;
   z-index: 6;
   margin: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(28px, 5vw, 72px) clamp(20px, 5vw, 80px) 76px;
   transform: translate3d(-104%, 0, 0);
   will-change: transform, filter;
   pointer-events: none;
-  box-shadow: 42px 0 110px rgba(0, 0, 0, 0.62);
-  background: #0a0203;
+  box-shadow: 42px 0 110px rgba(0, 0, 0, 0.72);
+  background:
+    radial-gradient(circle at 78% 24%, rgba(222, 27, 28, 0.22), transparent 54%),
+    radial-gradient(circle at 18% 82%, rgba(160, 20, 18, 0.18), transparent 48%),
+    #070405;
+  overflow-y: auto;
 }
-.fin__frame2 img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 42%;
-  display: block;
-  user-select: none;
+.fin__frame2.is-active {
+  pointer-events: auto;
 }
 .fin__frame2::after {
   content: '';
@@ -84,6 +85,114 @@
   opacity: 0.06;
   mix-blend-mode: overlay;
   pointer-events: none;
+}
+
+.fin2__inner {
+  position: relative;
+  z-index: 1;
+  width: min(1060px, 100%);
+  display: grid;
+  gap: clamp(18px, 2.8vh, 28px);
+}
+.fin2__top {
+  border-left: 3px solid var(--ink);
+  padding-left: clamp(14px, 2vw, 24px);
+}
+.fin2__kicker {
+  margin: 0;
+  font-family: var(--ui);
+  font-size: clamp(9px, 0.72vw, 11.5px);
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #ff6a4f;
+}
+.fin2__name {
+  margin: 8px 0 0;
+  font-family: var(--disp);
+  font-size: clamp(38px, 5.4vw, 78px);
+  line-height: 0.96;
+  letter-spacing: 0.02em;
+  color: #f6efe7;
+}
+.fin2__role {
+  margin: 10px 0 0;
+  font-family: var(--ui);
+  font-size: clamp(11px, 1vw, 14px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(232, 218, 206, 0.72);
+}
+
+.fin2__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 20px);
+}
+.fin2__panel {
+  padding: clamp(14px, 1.8vw, 22px);
+  border-radius: 10px;
+  background: linear-gradient(155deg, rgba(24, 14, 14, 0.85), rgba(10, 8, 9, 0.94));
+  border: 1px solid rgba(255, 110, 82, 0.22);
+}
+.fin2__panel h4 {
+  margin: 0 0 10px;
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #ffb28a;
+}
+.fin2__panel p,
+.fin2__panel li {
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  line-height: 1.52;
+  color: rgba(232, 222, 214, 0.84);
+}
+.fin2__panel p { margin: 0; }
+.fin2__panel ul {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 6px;
+}
+
+.fin2__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.fin2__primary,
+.fin2__copy,
+.fin2__ghost {
+  appearance: none;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: transparent;
+  color: #f4ece4;
+  font-family: var(--ui);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s;
+}
+.fin2__primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+.fin2__primary:hover { background: var(--ink-hot); border-color: var(--ink-hot); }
+.fin2__copy:hover,
+.fin2__ghost:hover { border-color: var(--ink); background: rgba(222, 27, 28, 0.16); }
+
+@media (max-width: 900px) {
+  .fin2__grid { grid-template-columns: 1fr; }
 }
 
 /* --------------------------------------------------------------------------

@@ -22,7 +22,7 @@ import { initFinale } from './scene6/boot6.js';
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
 const MEDIA = 'public/media/';
-const MIN_BLACK = 620;          // the darkness must be felt, even on a fast line
+const MIN_BLACK = 260;          // brief black beat without stalling first paint
 
 const root = document.documentElement;
 const boot = document.getElementById('boot');
@@ -99,16 +99,20 @@ async function main() {
 
   const playing = await app.clips.hero.play();
 
-  // the later scenes build while the hero plays, so scrolling into them is
-  // instant; each one runs only while it is actually on screen
-  initUniverse().then((u) => { app.universe = u; })
-    .catch((e) => console.warn('[gireesh] universe unavailable:', e.message));
-  initChrono().then((c) => { app.chrono = c; })
-    .catch((e) => console.warn('[gireesh] chrono unavailable:', e.message));
-  initGallery().then((g) => { app.gallery = g; })
-    .catch((e) => console.warn('[gireesh] gallery unavailable:', e.message));
-  initFinale().then((f) => { app.finale = f; })
-    .catch((e) => console.warn('[gireesh] finale unavailable:', e.message));
+  // warm the later scenes once the hero is ready, without competing with the
+  // initial hero frame decode
+  const bootScenes = () => {
+    initUniverse().then((u) => { app.universe = u; })
+      .catch((e) => console.warn('[aman] universe unavailable:', e.message));
+    initChrono().then((c) => { app.chrono = c; })
+      .catch((e) => console.warn('[aman] chrono unavailable:', e.message));
+    initGallery().then((g) => { app.gallery = g; })
+      .catch((e) => console.warn('[aman] gallery unavailable:', e.message));
+    initFinale().then((f) => { app.finale = f; })
+      .catch((e) => console.warn('[aman] finale unavailable:', e.message));
+  };
+  if ('requestIdleCallback' in window) requestIdleCallback(bootScenes, { timeout: 600 });
+  else setTimeout(bootScenes, 80);
 
   if (!playing) return awaitGesture();
   begin();
@@ -233,14 +237,14 @@ function frame(now) {
 // --------------------------------------------------------------------------
 
 function degrade(reason) {
-  console.warn('[gireesh] falling back:', reason);
+  console.warn('[aman] falling back:', reason);
   root.classList.remove('is-booting');
   root.classList.add('is-fallback');
   boot.classList.add('is-done');
   for (const [, name] of CUES) root.classList.add(`is-${name}`);
   document.querySelector('.stage-wrap').insertAdjacentHTML('afterbegin',
-    '<div class="fallback"><p>GIREESH</p>'
-    + '<small>Welcome to my world</small></div>');
+    '<div class="fallback"><p>AMAN MISHRA</p>'
+    + '<small>Senior AI Engineer · Founding Engineer · AI Systems Architect</small></div>');
 }
 
 function renderStill() {
@@ -274,6 +278,47 @@ menu?.addEventListener('click', (e) => {
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && root.classList.contains('is-menu')) setMenu(false);
 });
+
+// Smooth section navigation for [data-nav] links and active indicator
+document.querySelectorAll('[data-nav]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    const href = link.getAttribute('href') || '';
+    if (!href.startsWith('#')) return;
+    e.preventDefault();
+    if (href === '#top' || href === '#') {
+      window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+      return;
+    }
+    const target = document.querySelector(href);
+    if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+});
+
+// Keep nav active dot synced to scroll position
+const navTargets = [
+  { id: 'top', el: document.querySelector('.hero-spacer') },
+  { id: 'universe', el: document.getElementById('universe') },
+  { id: 'chrono', el: document.getElementById('chrono') },
+  { id: 'gallery', el: document.getElementById('gallery') },
+  { id: 'fin', el: document.getElementById('fin') },
+].filter((item) => item.el);
+
+if (navTargets.length && 'IntersectionObserver' in window) {
+  const setActiveNav = (id) => {
+    document.querySelectorAll('[data-nav]').forEach((a) => {
+      const targetId = (a.getAttribute('href') || '').replace('#', '') || 'top';
+      a.classList.toggle('is-active', targetId === id);
+    });
+  };
+  const navObs = new IntersectionObserver((entries) => {
+    const visible = entries.filter((e) => e.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (!visible) return;
+    const match = navTargets.find((t) => t.el === visible.target);
+    if (match) setActiveNav(match.id);
+  }, { threshold: [0.15, 0.45, 0.7] });
+  navTargets.forEach((t) => navObs.observe(t.el));
+}
 
 // The hero is position:fixed behind the flow, so once scene two covers it there
 // is nothing to see - stop decoding its video rather than burning battery on
